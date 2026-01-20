@@ -1,0 +1,15 @@
+# Archivos compilados y objetos
+*.o
+*.obj
+*.exe
+*.dll
+
+# Carpetas de VS Code o IDEs
+.vscode/
+.idea/
+
+# Carpetas de compilación (si las usas)
+bin/
+build/
+debug/
+release/
