@@ -1,8 +1,8 @@
-#pragma once // Evita que el archivo se incluya duplicado
+#pragma once
 #include <vector>
-#include "player.h"
-#include "enemy.h"
-#include "bullet.h"
+#include <SFML/Graphics.hpp>
+
+class State;
 
 class Game {
 public:
@@ -13,32 +13,29 @@ public:
     // Función principal para iniciar el juego
     void run();
 
+    // Gestor de estados
+    void pushState(State* state);
+    void popState();
+    void changeState(State* state);
+
+    // Getters
+    sf::RenderWindow* getWindow() { return this->window; }
+    sf::Font& getFont() { return this->font; }
+
 private:
-    // Funciones internas del bucle (nadie fuera de la clase debe tocarlas)
+    void initWindow();
+    void initStates();
+    void initFont();
+
     void processEvents();
     void update();
     void render();
-    
-    // Lógica de enemigos
-    std::vector<Enemy*> enemies; // Aquí guardaremos a todos
-    std::vector<Bullet*> bullets; // Aquí guardaremos a todas las balas
-    float spawnTimer;     // Contador actual
-    float spawnTimerMax;  // Límite para que nazca uno nuevo
-    float bulletTimer;  //Contador 
-    float bulletTimerMax; //Límite para disparar
-
-    // Funciones privadas de ayuda
-    void spawnEnemy();
-    void spawnBullet();
 
 private:
-    // Variables del motor
     sf::RenderWindow* window;
     sf::VideoMode videoMode;
     sf::Event ev;
+    sf::Font font;
 
-    // Objetos del juego (clases para esto)
-    Player* player;
-    Enemy* enemy;
-    Bullet* bullet;
+    std::vector<State*> states;
 };
